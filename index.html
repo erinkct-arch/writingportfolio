@@ -1,682 +1,587 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Erin Thomas — Writer, editor, and global business student.">
-  <title>Erin Thomas | Writing Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erin Thomas | Writer and Editor</title>
+<meta name="description" content="Writing portfolio of Erin Thomas: flash fiction, a poem and a short story, plus experience, education and skills.">
+<meta name="theme-color" content="#4a0b16">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%234a0b16'/><text x='32' y='45' font-size='38' text-anchor='middle' fill='%23f8ecd7' font-family='Georgia,serif'>E</text></svg>">
+<style>
+  :root {
+    --crimson: #4a0b16;
+    --wine: #25050b;
+    --cream: #f8ecd7;
+    --paper: #fffaf0;
+    --ink: #2a1519;
+    --muted: #6b5258;
+    --rule: #dccaa5;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; }
 
-    :root {
-      --background: #f8f5f1;
-      --surface: #fffdfa;
-      --crimson: #941f3b;
-      --crimson-dark: #67152b;
-      --crimson-light: #f0dfe3;
-      --cream: cream;
-      --black: black;
-      --ink: #29272a;
-      --muted: #777078;
-      --border: #e7dfe0;
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  a { color: var(--crimson); }
+
+  a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: min(1060px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  /* ---------- Header ---------- */
+  .hero {
+    background: var(--crimson);
+    color: var(--cream);
+    padding: 1.25rem 0 8.5rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .nav a {
+    color: var(--cream);
+    text-decoration: none;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav a:hover { border-bottom-color: var(--cream); }
+
+  .nav a:focus-visible { outline-color: var(--cream); }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2.5rem;
+    padding-top: 3.25rem;
+  }
+
+  .hero h1 {
+    margin: 0 0 1rem;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(3rem, 8.5vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .headline {
+    margin: 0;
+    max-width: 28ch;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+    line-height: 1.35;
+  }
+
+  .portrait {
+    width: clamp(130px, 19vw, 210px);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 5px solid var(--cream);
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--wine);
+    background: var(--wine);
+  }
+
+  /* ---------- Section headings ---------- */
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0 0 1.5rem;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 3.8vw, 2.2rem);
+    line-height: 1.2;
+    color: var(--crimson);
+  }
+
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  section { padding-top: 4.5rem; }
+
+  /* ---------- Writing cards ---------- */
+  .writing {
+    position: relative;
+    margin-top: -6.5rem;
+    padding-top: 0;
+  }
+
+  .writing h2 { color: var(--cream); }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.5rem 1.5rem 1.35rem;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    box-shadow: 6px 6px 0 var(--wine);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--wine);
+  }
+
+  .kind {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--crimson);
+  }
+
+  .card h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+  .card .meta { font-size: 0.88rem; }
+
+  .read {
+    margin-top: auto !important;
+    padding-top: 0.6rem;
+    font-weight: 600;
+    color: var(--crimson) !important;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  .card:hover .read,
+  .card:focus-visible .read { text-decoration-thickness: 2px; }
+
+  /* ---------- About ---------- */
+  .about p {
+    max-width: 62ch;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2.4vw, 1.4rem);
+    line-height: 1.6;
+  }
+
+  /* ---------- Experience and Education ---------- */
+  .entry {
+    display: grid;
+    grid-template-columns: 11.5rem 1fr;
+    gap: 0.25rem 2rem;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .entry:last-child { border-bottom: 1px solid var(--rule); }
+
+  .when {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--crimson);
+  }
+
+  .entry h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  .where {
+    margin: 0.1rem 0 0.7rem;
+    color: var(--muted);
+  }
+
+  .entry ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    max-width: 70ch;
+  }
+
+  .entry li { margin: 0.3rem 0; }
+
+  .entry li::marker { color: var(--crimson); }
+
+  .entry p.plain { margin: 0.2rem 0 0; }
+
+  /* ---------- Skills ---------- */
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .skill-groups h3 {
+    margin: 0 0 0.75rem;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 0.35rem 0.9rem;
+    background: var(--paper);
+    border: 1.5px solid var(--crimson);
+    border-radius: 999px;
+    color: var(--crimson);
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    margin-top: 5rem;
+    padding: 3.5rem 0 2rem;
+    background: var(--crimson);
+    color: var(--cream);
+  }
+
+  .contact h2 { color: var(--cream); }
+
+  .contact p { margin: 0; }
+
+  .contact .lead {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .contact a {
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 3.4vw, 1.6rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 2px;
+  }
+
+  .contact a:focus-visible { outline-color: var(--cream); }
+
+  .contact .fine {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  /* ---------- Tablet and phone ---------- */
+  @media (max-width: 860px) {
+    .cards { grid-template-columns: 1fr; gap: 1.5rem; }
+    .card { height: auto; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 1rem; }
+
+    .hero { padding-bottom: 7.5rem; }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-top: 2rem;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    .portrait {
+      order: -1;
+      width: 112px;
     }
 
-    html {
-      scroll-behavior: smooth;
+    .writing { margin-top: -5.5rem; }
+
+    section { padding-top: 3.5rem; }
+
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+      padding: 1.35rem 0;
     }
 
-    body {
-      background: var(--background);
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1100px, 88%);
-      margin: auto;
-    }
-
-    /* HEADER */
-
-    header {
-      background: var(--crimson-dark);
-      color: white;
-      padding: 75px 0;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 65px;
-    }
-
-    .eyebrow {
-      color: #e5bdc8;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-      line-height: 1.2;
-    }
-
-    h1 {
-      font-size: clamp(3.5rem, 7vw, 6rem);
-      letter-spacing: -2px;
-    }
-
-    .headline {
-      color: #e8dce0;
-      font-size: 1.15rem;
-      margin-top: 20px;
-      max-width: 460px;
-      line-height: 1.8;
-    }
-
-    .hero-image {
-      width: 100%;
-      max-width: 400px;
-      height: 440px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 8px;
-      justify-self: end;
-      border: 7px solid rgba(255,255,255,0.13);
-      box-shadow: 15px 15px 0 rgba(220,234,242,0.35);
-    }
-
-    /* SELECTED WRITING */
-
-    .writing {
-      padding: 75px 0 85px;
-      background: var(--blue);
-    }
-
-    .section-heading {
-      margin-bottom: 35px;
-    }
-
-    .section-heading h2 {
-      font-size: 2.8rem;
-      color: var(--crimson-dark);
-    }
-
-    .writing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .writing-card {
-      background: var(--surface);
-      border: 1px solid #c7d9e4;
-      border-top: 5px solid var(--crimson);
-      padding: 30px;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .writing-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 15px 30px rgba(47, 67, 80, 0.13);
-    }
-
-    .writing-type {
-      color: var(--crimson);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .writing-card h3 {
-      font-size: 1.5rem;
-      margin: 15px 0 12px;
-      color: var(--ink);
-    }
-
-    .writing-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .read-more {
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-top: 25px;
-      color: var(--crimson);
-    }
-
-    /* GENERAL SECTIONS */
-
-    section:not(.writing) {
-      padding: 75px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-title {
-      font-size: 2.8rem;
-      color: var(--crimson-dark);
-      margin-bottom: 35px;
-    }
-
-    .about-text {
-      max-width: 800px;
-      color: #555159;
-      font-size: 1.1rem;
-      line-height: 2;
-    }
-
-    /* EXPERIENCE */
-
-    #experience {
-      background: var(--surface);
-    }
-
-    .experience-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .experience-item {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 35px;
-      padding: 30px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .experience-item:first-child {
-      padding-top: 0;
-    }
-
-    .experience-date {
-      color: var(--black);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .experience-item h3 {
-      font-size: 1.45rem;
-      margin-bottom: 5px;
-    }
-
-    .position {
-      color: var(--crimson);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .experience-item ul {
-      padding-left: 18px;
-      color: #625e64;
-      font-size: 0.9rem;
-    }
-
-    .experience-item li {
-      margin-bottom: 5px;
-    }
-
-    .location {
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 10px;
-    }
-
-    /* EDUCATION */
-
-    #education {
-      background: var(--crimson-light);
-    }
-
-    .education-card {
-      background: var(--surface);
-      border-left: 6px solid var(--crimson);
-      padding: 35px;
-      max-width: 800px;
-      box-shadow: 0 8px 25px rgba(90, 35, 50, 0.06);
-    }
-
-    .education-card h3 {
-      font-size: 1.8rem;
-      margin-bottom: 5px;
-    }
-
-    .education-card .school {
-      color: var(--crimson);
-      margin-bottom: 20px;
-    }
-
-    .education-details {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 25px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .activities {
-      margin-top: 45px;
-    }
-
-    .activities h3 {
-      font-size: 1.5rem;
-      margin-bottom: 18px;
-      color: var(--crimson-dark);
-    }
-
-    .activity {
-      padding: 18px 22px;
-      margin-bottom: 12px;
-      background: rgba(255,255,255,0.65);
-      border-left: 3px solid var(--black);
-    }
-
-    .activity strong {
-      display: block;
-    }
-
-    .activity span {
-      color: var(--black);
-      font-size: 0.85rem;
-    }
-
-    .activity p {
-      color: #625e64;
-      font-size: 0.9rem;
-      margin-top: 5px;
-    }
-
-    /* SKILLS */
-
-    #skills {
-      background: var(--cream);
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
-
-    .skill-tag {
-      padding: 11px 19px;
-      background: var(--surface);
-      border: 1px solid #b8cedc;
-      color: var(--crimson-dark);
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: 4px;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .skill-tag:hover {
-      background: var(--crimson);
-      color: white;
-      border-color: var(--crimson);
-    }
-
-    /* CONTACT */
-
-    .contact {
-      background: var(--crimson-dark);
-      color: white;
-      text-align: center;
-      padding: 85px 0 !important;
-      border: none !important;
-    }
-
-    .contact .eyebrow {
-      color: #e5bdc8;
-    }
-
-    .contact h2 {
-      font-size: 3.2rem;
-      margin-bottom: 25px;
-    }
-
-    .contact p {
-      color: #e8dce0;
-      margin-bottom: 30px;
-    }
-
-    .contact-link {
-      display: inline-block;
-      background: var(--cream);
-      color: var(--crimson-dark);
-      padding: 14px 28px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .contact-link:hover {
-      background: white;
-      transform: translateY(-3px);
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #451020;
-      color: #d9c5cc;
-      padding: 22px 0;
-      text-align: center;
-      font-size: 0.75rem;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 700px) {
-      header {
-        padding: 55px 0;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .hero-image {
-        justify-self: start;
-        max-width: 100%;
-        height: 370px;
-        box-shadow: 9px 9px 0 rgba(220,234,242,0.35);
-      }
-
-      .writing-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .writing-card {
-        min-height: 190px;
-      }
-
-      .experience-item {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .section-title,
-      .section-heading h2 {
-        font-size: 2.3rem;
-      }
-
-      .education-card {
-        padding: 25px;
-      }
-
-      .contact h2 {
-        font-size: 2.5rem;
-      }
-    }
-  </style>
+    .contact { margin-top: 3.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { transition: none; }
+  }
+</style>
 </head>
-
 <body>
 
-  <!-- HEADER -->
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Page sections">
+      <a href="#writing">Writing</a>
+      <a href="#about">About me</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-  <header>
-    <div class="container hero">
+    <div class="hero-inner">
       <div>
-        <div class="eyebrow">Writer · Editor · Businesswoman</div>
-        <h1>Erin<br>Thomas.</h1>
-        <p class="headline">
-          Exploring the intersection of literature, creativity, and global business.
-        </p>
+        <h1>Erin Thomas</h1>
+        <p class="headline">Writer and literary magazine editor studying Global Business.</p>
       </div>
-
-      <img
-        class="hero-image"
-        src="https://raw.githubusercontent.com/erinkct-arch/writingportfolio/main/IMG_3799.jpeg"
-        alt="Portrait of Erin Thomas"
-      >
+      <img class="portrait" src="https://github.com/user-attachments/assets/2e9e93fd-c03b-42c6-a71e-ee26b2c64cb8" alt="Portrait of Erin Thomas" width="210" height="210">
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-
-    <!-- SELECTED WRITING -->
-
-    <div class="writing">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Selected Writing</h2>
-        </div>
-
-        <div class="writing-grid">
-
-          <a class="writing-card" href="projects/Crate%20%2301203.html">
-            <div>
-              <span class="writing-type">Flash Fiction</span>
-              <h3>Crate #01203</h3>
-              <p>A dystopian exploration of dehumanization, complicity, and the boundaries of humanity.</p>
-            </div>
-            <span class="read-more">Read piece ↗</span>
+<main>
+  <section class="writing" id="writing" aria-labelledby="writing-title">
+    <div class="wrap">
+      <h2 id="writing-title">Writing</h2>
+      <ul class="cards">
+        <li>
+          <a class="card" href="projects/Crate%20%2301203.html">
+            <p class="kind">Flash fiction</p>
+            <h3>Crate #01203</h3>
+            <p>A woman is kept in a warehouse crate, and the young worker who clips her nails sees how the men treat her.</p>
+            <p class="read">Read the flash fiction</p>
           </a>
-
-          <a class="writing-card" href="projects/nightbonfire.html">
-            <div>
-              <span class="writing-type">Poetry</span>
-              <h3>Night Between Him and the Bonfire</h3>
-              <p>A poem examining intimacy, complicity, and the tensions between personal relationships and political identity.</p>
-            </div>
-            <span class="read-more">Read piece ↗</span>
+        </li>
+        <li>
+          <a class="card" href="projects/nightbonfire.html">
+            <p class="kind">Poem</p>
+            <h3>Night Between Him and the Bonfire</h3>
+            <p>At a bonfire among his friends, a woman weighs her boyfriend’s embrace against his silence.</p>
+            <p class="meta">Published in Caesura Literary Magazine, 2026</p>
+            <p class="read">Read the poem</p>
           </a>
-
-          <a class="writing-card" href="projects/goldshell.html">
-            <div>
-              <span class="writing-type">Short Story</span>
-              <h3>The Gold in its Shell</h3>
-              <p>A story about religious tradition, childhood, and the painful demands of inherited devotion.</p>
-            </div>
-            <span class="read-more">Read piece ↗</span>
+        </li>
+        <li>
+          <a class="card" href="projects/goldshell.html">
+            <p class="kind">Short story</p>
+            <h3>The Gold in its Shell</h3>
+            <p>In an empty church, a boy and his father rehearse the ritual of a thorned gold collar.</p>
+            <p class="read">Read the story</p>
           </a>
-
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
+  </section>
 
-    <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">About me</h2>
+      <p>I’m a Global Business major at the University of Delaware with a concentration in Business Analytics and a minor in Writing. I edit poetry, prose and creative nonfiction for Caesura Literary Magazine, and I’ve written policy reports, statement drafts and biographical memos for organizations in Washington, D.C., Singapore and Newark. I work in English and French, and I’ve translated between the two while interning in Brussels.</p>
+    </div>
+  </section>
 
-    <section id="about">
-      <div class="container">
-        <div class="eyebrow">Introduction</div>
-        <h2 class="section-title">About Me.</h2>
-        <p class="about-text">
-          Erin Thomas is a writer, editor, and global business student at the University of Delaware, concentrating in business analytics with a minor in writing. Her experience spans creative editing, policy research, communications, and graphic design, bringing together analytical thinking and creative expression. Through her work, she explores the relationship between language, culture, and the world around us.
-        </p>
-      </div>
-    </section>
+  <section id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
+      <h2 id="experience-title">Experience</h2>
 
-    <!-- EXPERIENCE -->
-
-    <section id="experience">
-      <div class="container">
-        <div class="eyebrow">Professional Background</div>
-        <h2 class="section-title">Experience.</h2>
-
-        <div class="experience-list">
-
-          <article class="experience-item">
-            <div class="experience-date">June 2026 – August 2026</div>
-            <div>
-              <h3>The Human Rights Campaign</h3>
-              <div class="position">Campaigns and Communications Intern</div>
-              <ul>
-                <li>Create content for media campaigns, rapid response events, and civic engagement.</li>
-                <li>Write project proposals and statement drafts to represent the organization.</li>
-                <li>Conduct research on rapidly changing political landscapes across the U.S.</li>
-              </ul>
-              <div class="location">Washington, D.C.</div>
-            </div>
-          </article>
-
-          <article class="experience-item">
-            <div class="experience-date">March 2026 – May 2026</div>
-            <div>
-              <h3>The Economist Impact</h3>
-              <div class="position">Policy Research Intern</div>
-              <ul>
-                <li>Write comprehensive policy reports for multinational corporations.</li>
-                <li>Host multicultural events promoting humanitarian values.</li>
-                <li>Communicate across borders with various company representatives.</li>
-              </ul>
-              <div class="location">Central Business District, Singapore</div>
-            </div>
-          </article>
-
-          <article class="experience-item">
-            <div class="experience-date">September 2024 – Present</div>
-            <div>
-              <h3>The Biden Institute at the University of Delaware</h3>
-              <div class="position">Graphic Designer</div>
-              <ul>
-                <li>Design graphics for University of Delaware events and political activities.</li>
-                <li>Write biographical memos and event information for executives.</li>
-                <li>Represent the Biden Institute at events and public occasions.</li>
-              </ul>
-              <div class="location">Newark, Delaware</div>
-            </div>
-          </article>
-
-          <article class="experience-item">
-            <div class="experience-date">May 2024 – July 2024</div>
-            <div>
-              <h3>La Savonnerie du Malt</h3>
-              <div class="position">Field Research Intern</div>
-              <ul>
-                <li>Conduct in-person market research for international business interests.</li>
-                <li>Recruit potential resellers for a French wellness product line.</li>
-                <li>Translate between French-speaking clients and an English-speaking team.</li>
-              </ul>
-              <div class="location">Brussels, Belgium</div>
-            </div>
-          </article>
-
+      <article class="entry">
+        <div class="when">June 2026 – August 2026</div>
+        <div>
+          <h3>Campaigns and Communications Intern</h3>
+          <p class="where">The Human Rights Campaign, Washington, D.C.</p>
+          <ul>
+            <li>Created content for media campaigns, rapid response events and civic engagement.</li>
+            <li>Wrote project proposals and statement drafts to represent the organization.</li>
+            <li>Researched rapidly changing political landscapes across the U.S.</li>
+          </ul>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- EDUCATION -->
+      <article class="entry">
+        <div class="when">March 2026 – May 2026</div>
+        <div>
+          <h3>Policy Research Intern</h3>
+          <p class="where">Economist Impact, Singapore Office, Central Business District, Singapore</p>
+          <ul>
+            <li>Wrote comprehensive policy reports for multinational corporations.</li>
+            <li>Hosted multicultural events promoting humanitarian values.</li>
+            <li>Communicated across borders with company representatives.</li>
+          </ul>
+        </div>
+      </article>
 
-    <section id="education">
-      <div class="container">
-        <div class="eyebrow">Academic Background</div>
-        <h2 class="section-title">Education.</h2>
+      <article class="entry">
+        <div class="when">September 2024 – Present</div>
+        <div>
+          <h3>Graphic Designer</h3>
+          <p class="where">The Biden Institute at the University of Delaware, Newark, Delaware</p>
+          <ul>
+            <li>Design graphics for University of Delaware events and political activities.</li>
+            <li>Write biographical memos and event information for executives.</li>
+            <li>Represent the Biden Institute at events and public occasions.</li>
+          </ul>
+        </div>
+      </article>
 
-        <div class="education-card">
+      <article class="entry">
+        <div class="when">May 2024 – July 2024</div>
+        <div>
+          <h3>Field Research Intern</h3>
+          <p class="where">La Savonnerie du Malt, Brussels, Belgium</p>
+          <ul>
+            <li>Conducted in-person market research on interest in international business.</li>
+            <li>Recruited potential resellers for a French wellness product line.</li>
+            <li>Translated between French-speaking clients and the English-speaking team.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="when">May 2023 – Present</div>
+        <div>
+          <h3>Editor</h3>
+          <p class="where">Caesura Literary Magazine, Newark, Delaware</p>
+          <ul>
+            <li>Review and edit poetry, prose and creative nonfiction.</li>
+            <li>Lead and take part in debates about literary works and their shortcomings.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="education-title">
+    <div class="wrap">
+      <h2 id="education-title">Education</h2>
+
+      <article class="entry">
+        <div class="when">May 2027</div>
+        <div>
           <h3>University of Delaware</h3>
-          <div class="school">Alfred Lerner College of Business & Economics</div>
-          <div class="education-details">
-            <span>Global Business</span>
-            <span>Concentration in Business Analytics</span>
-            <span>Writing Minor</span>
-            <span>Expected May 2027</span>
-            <span>GPA: 3.89</span>
-          </div>
+          <p class="where">Alfred Lerner College of Business &amp; Economics, Newark, Delaware</p>
+          <ul>
+            <li>Major: Global Business with a Concentration in Business Analytics</li>
+            <li>Minor: Writing</li>
+            <li>GPA: 3.89</li>
+          </ul>
         </div>
+      </article>
 
-        <div class="activities">
-          <h3>Activities & Involvement</h3>
-
-          <div class="activity">
-            <strong>Caesura Literary Magazine — Editor</strong>
-            <span>May 2023 – Present</span>
-            <p>Review and edit poetry, prose, and creative nonfiction; lead and participate in discussions about literary works and their deficits.</p>
-          </div>
-
-          <div class="activity">
-            <strong>University of Delaware Honors College — Member</strong>
-            <span>May 2023 – Present</span>
-            <p>Complete honors-level coursework and demonstrate academic achievement.</p>
-          </div>
-
-          <div class="activity">
-            <strong>Delaware World Scholars Program — Year 3 Member</strong>
-            <span>May 2023 – Present</span>
-            <p>Participate in the World Scholars Living Learning Community; studied in Athens, Greece, and completed two internships in Brussels, Belgium.</p>
-          </div>
+      <article class="entry">
+        <div class="when">May 2023 – Present</div>
+        <div>
+          <h3>University of Delaware Honors College</h3>
+          <p class="where">Member</p>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- SKILLS -->
-
-    <section id="skills">
-      <div class="container">
-        <div class="eyebrow">Capabilities</div>
-        <h2 class="section-title">Skills.</h2>
-
-        <div class="skills">
-          <span class="skill-tag">Technical Writing</span>
-          <span class="skill-tag">Creative Writing</span>
-          <span class="skill-tag">Graphic Design</span>
-          <span class="skill-tag">Editing</span>
-          <span class="skill-tag">Public Speaking</span>
-          <span class="skill-tag">Business Analytics</span>
-          <span class="skill-tag">Microsoft Office</span>
-          <span class="skill-tag">Adobe Suite</span>
-          <span class="skill-tag">Microsoft Excel</span>
-          <span class="skill-tag">Microsoft Access</span>
-          <span class="skill-tag">Tableau</span>
-          <span class="skill-tag">R Script</span>
-          <span class="skill-tag">English (Native)</span>
-          <span class="skill-tag">French (Conversational)</span>
+      <article class="entry">
+        <div class="when">May 2023 – Present</div>
+        <div>
+          <h3>Delaware World Scholars Program</h3>
+          <p class="where">Year 3 Member</p>
+          <ul>
+            <li>Spent the first semester of freshman year in Athens, Greece.</li>
+            <li>Spent the first summer working two internships in Brussels, Belgium.</li>
+          </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="eyebrow">Get in Touch</div>
-        <h2>Let's Connect.</h2>
-        <p>Find me on LinkedIn.</p>
-        <a
-          class="contact-link"
-          href="https://www.linkedin.com/in/erin-kylie-thomas/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Connect on LinkedIn ↗
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      Erin Thomas · Writing Portfolio
+      </article>
     </div>
-  </footer>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skill-groups">
+        <div>
+          <h3>Computer</h3>
+          <ul class="tags">
+            <li>Microsoft Office</li>
+            <li>Adobe Suite</li>
+            <li>Microsoft Excel</li>
+            <li>Microsoft Access</li>
+            <li>Tableau</li>
+            <li>R script (working)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Professional</h3>
+          <ul class="tags">
+            <li>Technical Writing</li>
+            <li>Creative Writing</li>
+            <li>Graphic Design</li>
+            <li>Editing</li>
+            <li>Public Speaking</li>
+            <li>Business Analytics</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <ul class="tags">
+            <li>English (native)</li>
+            <li>French (conversational)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lead">Find me on LinkedIn.</p>
+    <p><a href="https://www.linkedin.com/in/erin-kylie-thomas/" target="_blank" rel="noopener">linkedin.com/in/erin-kylie-thomas</a></p>
+    <p class="fine">© 2026 Erin Thomas</p>
+  </div>
+</footer>
 
 </body>
 </html>
