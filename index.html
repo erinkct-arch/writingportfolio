@@ -6,17 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Erin Thomas — Writer, editor, and global business student.">
   <title>Erin Thomas | Writing Portfolio</title>
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
     :root {
-      --background: #f8f6f1;
-      --surface: #fffefa;
-      --ink: #292923;
-      --muted: #77766e;
-      --accent: #8b7055;
-      --accent-light: #e9e0d5;
-      --border: #e7e2d9;
+      --background: #f8f5f1;
+      --surface: #fffdfa;
+      --crimson: #941f3b;
+      --crimson-dark: #67152b;
+      --crimson-light: #f0dfe3;
+      --blue: #dceaf2;
+      --blue-dark: #52758c;
+      --ink: #29272a;
+      --muted: #777078;
+      --border: #e7dfe0;
     }
 
     * {
@@ -46,19 +50,23 @@
       margin: auto;
     }
 
+    /* HEADER */
+
     header {
-      padding: 75px 0 55px;
+      background: var(--crimson-dark);
+      color: white;
+      padding: 75px 0;
     }
 
     .hero {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
-      gap: 55px;
+      gap: 65px;
     }
 
     .eyebrow {
-      color: var(--accent);
+      color: #e5bdc8;
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 3px;
@@ -73,55 +81,58 @@
     }
 
     h1 {
-      font-size: clamp(3.2rem, 7vw, 5.6rem);
+      font-size: clamp(3.5rem, 7vw, 6rem);
       letter-spacing: -2px;
     }
 
     .headline {
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-top: 15px;
+      color: #e8dce0;
+      font-size: 1.15rem;
+      margin-top: 20px;
       max-width: 460px;
+      line-height: 1.8;
     }
 
     .hero-image {
       width: 100%;
-      max-width: 330px;
-      height: 390px;
+      max-width: 400px;
+      height: 440px;
       object-fit: cover;
-      object-position: center 35%;
-      border-radius: 170px 170px 8px 8px;
+      object-position: center;
+      border-radius: 8px;
       justify-self: end;
+      border: 7px solid rgba(255,255,255,0.13);
+      box-shadow: 15px 15px 0 rgba(220,234,242,0.35);
     }
 
+    /* SELECTED WRITING */
+
     .writing {
-      padding: 45px 0 75px;
+      padding: 75px 0 85px;
+      background: var(--blue);
     }
 
     .section-heading {
-      margin-bottom: 28px;
+      margin-bottom: 35px;
     }
 
     .section-heading h2 {
-      font-size: 2.4rem;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 8px;
+      font-size: 2.8rem;
+      color: var(--crimson-dark);
     }
 
     .writing-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .writing-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 28px;
-      min-height: 195px;
+      border: 1px solid #c7d9e4;
+      border-top: 5px solid var(--crimson);
+      padding: 30px;
+      min-height: 220px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -129,12 +140,12 @@
     }
 
     .writing-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px rgba(50, 40, 25, 0.08);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(47, 67, 80, 0.13);
     }
 
     .writing-type {
-      color: var(--accent);
+      color: var(--crimson);
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 2px;
@@ -142,8 +153,9 @@
     }
 
     .writing-card h3 {
-      font-size: 1.45rem;
-      margin: 15px 0 10px;
+      font-size: 1.5rem;
+      margin: 15px 0 12px;
+      color: var(--ink);
     }
 
     .writing-card p {
@@ -154,38 +166,46 @@
     .read-more {
       font-size: 0.8rem;
       font-weight: 700;
-      margin-top: 22px;
-      color: var(--accent);
+      margin-top: 25px;
+      color: var(--crimson);
     }
 
+    /* GENERAL SECTIONS */
+
     section:not(.writing) {
-      padding: 65px 0;
+      padding: 75px 0;
       border-top: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 2.5rem;
-      margin-bottom: 30px;
+      font-size: 2.8rem;
+      color: var(--crimson-dark);
+      margin-bottom: 35px;
     }
 
     .about-text {
-      max-width: 760px;
-      color: #55544d;
+      max-width: 800px;
+      color: #555159;
       font-size: 1.1rem;
-      line-height: 1.9;
+      line-height: 2;
+    }
+
+    /* EXPERIENCE */
+
+    #experience {
+      background: var(--surface);
     }
 
     .experience-list {
       display: flex;
       flex-direction: column;
-      gap: 0;
     }
 
     .experience-item {
       display: grid;
       grid-template-columns: 1fr 2fr;
       gap: 35px;
-      padding: 27px 0;
+      padding: 30px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -194,17 +214,18 @@
     }
 
     .experience-date {
-      color: var(--muted);
+      color: var(--blue-dark);
       font-size: 0.85rem;
+      font-weight: 600;
     }
 
     .experience-item h3 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       margin-bottom: 5px;
     }
 
     .position {
-      color: var(--accent);
+      color: var(--crimson);
       font-size: 0.9rem;
       font-weight: 600;
       margin-bottom: 12px;
@@ -212,7 +233,7 @@
 
     .experience-item ul {
       padding-left: 18px;
-      color: #626159;
+      color: #625e64;
       font-size: 0.9rem;
     }
 
@@ -223,24 +244,31 @@
     .location {
       color: var(--muted);
       font-size: 0.8rem;
-      margin-top: 8px;
+      margin-top: 10px;
+    }
+
+    /* EDUCATION */
+
+    #education {
+      background: var(--crimson-light);
     }
 
     .education-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 32px;
-      max-width: 750px;
+      border-left: 6px solid var(--crimson);
+      padding: 35px;
+      max-width: 800px;
+      box-shadow: 0 8px 25px rgba(90, 35, 50, 0.06);
     }
 
     .education-card h3 {
-      font-size: 1.7rem;
+      font-size: 1.8rem;
       margin-bottom: 5px;
     }
 
     .education-card .school {
-      color: var(--accent);
-      margin-bottom: 15px;
+      color: var(--crimson);
+      margin-bottom: 20px;
     }
 
     .education-details {
@@ -252,17 +280,20 @@
     }
 
     .activities {
-      margin-top: 30px;
+      margin-top: 45px;
     }
 
     .activities h3 {
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       margin-bottom: 18px;
+      color: var(--crimson-dark);
     }
 
     .activity {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.65);
+      border-left: 3px solid var(--blue-dark);
     }
 
     .activity strong {
@@ -270,79 +301,119 @@
     }
 
     .activity span {
-      color: var(--muted);
+      color: var(--blue-dark);
       font-size: 0.85rem;
+    }
+
+    .activity p {
+      color: #625e64;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    /* SKILLS */
+
+    #skills {
+      background: var(--blue);
     }
 
     .skills {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 13px;
     }
 
     .skill-tag {
-      padding: 10px 17px;
-      border: 1px solid #d9cfc2;
+      padding: 11px 19px;
       background: var(--surface);
-      color: #625341;
+      border: 1px solid #b8cedc;
+      color: var(--crimson-dark);
       font-size: 0.85rem;
-      border-radius: 30px;
+      font-weight: 600;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
     }
 
+    .skill-tag:hover {
+      background: var(--crimson);
+      color: white;
+      border-color: var(--crimson);
+    }
+
+    /* CONTACT */
+
     .contact {
+      background: var(--crimson-dark);
+      color: white;
       text-align: center;
-      padding: 75px 0 90px !important;
+      padding: 85px 0 !important;
+      border: none !important;
+    }
+
+    .contact .eyebrow {
+      color: #e5bdc8;
     }
 
     .contact h2 {
-      font-size: 3rem;
-      margin-bottom: 15px;
+      font-size: 3.2rem;
+      margin-bottom: 25px;
     }
 
     .contact p {
-      color: var(--muted);
-      margin-bottom: 25px;
+      color: #e8dce0;
+      margin-bottom: 30px;
     }
 
     .contact-link {
       display: inline-block;
-      background: var(--ink);
-      color: white;
-      padding: 13px 25px;
-      font-size: 0.85rem;
-      transition: background 0.2s;
+      background: var(--blue);
+      color: var(--crimson-dark);
+      padding: 14px 28px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.2s;
     }
 
     .contact-link:hover {
-      background: var(--accent);
+      background: white;
+      transform: translateY(-3px);
     }
 
+    /* FOOTER */
+
     footer {
-      border-top: 1px solid var(--border);
+      background: #451020;
+      color: #d9c5cc;
       padding: 22px 0;
       text-align: center;
-      color: var(--muted);
       font-size: 0.75rem;
     }
 
+    /* MOBILE */
+
     @media (max-width: 700px) {
       header {
-        padding: 45px 0 30px;
+        padding: 55px 0;
       }
 
       .hero {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 35px;
       }
 
       .hero-image {
         justify-self: start;
-        max-width: 260px;
-        height: 310px;
+        max-width: 100%;
+        height: 370px;
+        box-shadow: 9px 9px 0 rgba(220,234,242,0.35);
       }
 
       .writing-grid {
         grid-template-columns: 1fr;
+      }
+
+      .writing-card {
+        min-height: 190px;
       }
 
       .experience-item {
@@ -350,12 +421,17 @@
         gap: 10px;
       }
 
-      .section-title {
-        font-size: 2.1rem;
+      .section-title,
+      .section-heading h2 {
+        font-size: 2.3rem;
+      }
+
+      .education-card {
+        padding: 25px;
       }
 
       .contact h2 {
-        font-size: 2.4rem;
+        font-size: 2.5rem;
       }
     }
   </style>
@@ -363,17 +439,21 @@
 
 <body>
 
+  <!-- HEADER -->
+
   <header>
     <div class="container hero">
       <div>
         <div class="eyebrow">Writer · Editor · Businesswoman</div>
         <h1>Erin<br>Thomas.</h1>
-        <p class="headline">Exploring the intersection of literature, creativity, and global business.</p>
+        <p class="headline">
+          Exploring the intersection of literature, creativity, and global business.
+        </p>
       </div>
 
       <img
         class="hero-image"
-        src="https://github.com/user-attachments/assets/2e9e93fd-c03b-42c6-a71e-ee26b2c64cb8"
+        src="https://raw.githubusercontent.com/erinkct-arch/writingportfolio/main/IMG_3799.jpeg"
         alt="Portrait of Erin Thomas"
       >
     </div>
@@ -381,44 +461,48 @@
 
   <main>
 
-    <div class="container writing">
-      <div class="section-heading">
-        <div class="eyebrow">Selected Writing</div>
-        <h2>Words & Works.</h2>
-        <p>A selection of creative writing and literary work.</p>
-      </div>
+    <!-- SELECTED WRITING -->
 
-      <div class="writing-grid">
+    <div class="writing">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Selected Writing</h2>
+        </div>
 
-        <a class="writing-card" href="projects/Crate%20%2301203.html">
-          <div>
-            <span class="writing-type">Flash Fiction</span>
-            <h3>Crate #01203</h3>
-            <p>A dystopian exploration of dehumanization, complicity, and the boundaries of humanity.</p>
-          </div>
-          <span class="read-more">Read piece ↗</span>
-        </a>
+        <div class="writing-grid">
 
-        <a class="writing-card" href="projects/nightbonfire.html">
-          <div>
-            <span class="writing-type">Poetry</span>
-            <h3>Night Between Him and the Bonfire</h3>
-            <p>A poem examining intimacy, complicity, and the tensions between personal relationships and political identity.</p>
-          </div>
-          <span class="read-more">Read piece ↗</span>
-        </a>
+          <a class="writing-card" href="projects/Crate%20%2301203.html">
+            <div>
+              <span class="writing-type">Flash Fiction</span>
+              <h3>Crate #01203</h3>
+              <p>A dystopian exploration of dehumanization, complicity, and the boundaries of humanity.</p>
+            </div>
+            <span class="read-more">Read piece ↗</span>
+          </a>
 
-        <a class="writing-card" href="projects/goldshell.html">
-          <div>
-            <span class="writing-type">Short Story</span>
-            <h3>The Gold in its Shell</h3>
-            <p>A story about religious tradition, childhood, and the painful demands of inherited devotion.</p>
-          </div>
-          <span class="read-more">Read piece ↗</span>
-        </a>
+          <a class="writing-card" href="projects/nightbonfire.html">
+            <div>
+              <span class="writing-type">Poetry</span>
+              <h3>Night Between Him and the Bonfire</h3>
+              <p>A poem examining intimacy, complicity, and the tensions between personal relationships and political identity.</p>
+            </div>
+            <span class="read-more">Read piece ↗</span>
+          </a>
 
+          <a class="writing-card" href="projects/goldshell.html">
+            <div>
+              <span class="writing-type">Short Story</span>
+              <h3>The Gold in its Shell</h3>
+              <p>A story about religious tradition, childhood, and the painful demands of inherited devotion.</p>
+            </div>
+            <span class="read-more">Read piece ↗</span>
+          </a>
+
+        </div>
       </div>
     </div>
+
+    <!-- ABOUT -->
 
     <section id="about">
       <div class="container">
@@ -429,6 +513,8 @@
         </p>
       </div>
     </section>
+
+    <!-- EXPERIENCE -->
 
     <section id="experience">
       <div class="container">
@@ -497,6 +583,8 @@
       </div>
     </section>
 
+    <!-- EDUCATION -->
+
     <section id="education">
       <div class="container">
         <div class="eyebrow">Academic Background</div>
@@ -538,6 +626,8 @@
       </div>
     </section>
 
+    <!-- SKILLS -->
+
     <section id="skills">
       <div class="container">
         <div class="eyebrow">Capabilities</div>
@@ -561,6 +651,8 @@
         </div>
       </div>
     </section>
+
+    <!-- CONTACT -->
 
     <section id="contact" class="contact">
       <div class="container">
