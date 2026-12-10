@@ -218,7 +218,7 @@
 
 .writing-groups {
   max-width: 760px;
-  margin: 0 auto;
+  margin: 0;
   display: grid;
   gap: 12px;
 }
@@ -241,6 +241,9 @@
   letter-spacing: .02em;
   color: #4a0b16;
 }
+.w-group summary,
+.w-row { font-family: inherit; }
+  
 .w-group summary::-webkit-details-marker { display: none; }
 .w-group summary::after { content: "+"; font-size: 1.5rem; line-height: 1; }
 
