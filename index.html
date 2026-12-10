@@ -213,6 +213,61 @@
     line-height: 1.6;
   }
 
+/* ------ My Writing ------- */
+#my-writing { scroll-margin-top: 80px; } /* keeps the heading clear of a sticky header */
+
+.writing-groups {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.w-group {
+  border: 1.5px solid #4a0b16;
+  background: #fbf6ec;
+}
+
+.w-group summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  padding: 14px 18px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #4a0b16;
+}
+.w-group summary::-webkit-details-marker { display: none; }
+.w-group summary::after { content: "+"; font-size: 1.5rem; line-height: 1; }
+
+.w-group[open] summary { background: #4a0b16; color: #f5ecdc; }
+.w-group[open] summary::after { content: "\2212"; }
+
+.w-list { list-style: none; margin: 0; padding: 0; }
+.w-list li + li { border-top: 1px solid rgba(74, 11, 22, .2); }
+
+.w-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 14px 18px;
+  color: #4a0b16;
+  text-decoration: none;
+}
+.w-row:hover,
+.w-row:focus-visible { background: rgba(74, 11, 22, .07); }
+
+.w-title { font-weight: 600; }
+.w-meta  { font-size: .9rem; font-style: italic; opacity: .75; }
+
+.w-empty { padding: 14px 18px; font-style: italic; opacity: .7; }
+  
   /* ---------- Experience and Education ---------- */
   .entry {
     display: grid;
@@ -369,8 +424,9 @@
 <header class="hero">
   <div class="wrap">
     <nav class="nav" aria-label="Page sections">
-      <a href="#writing">Writing</a>
+      <a href="#writing">Featured Works</a>
       <a href="#about">About me</a>
+      <a href="#my-writing">My Writing</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
@@ -390,7 +446,7 @@
 <main>
   <section class="writing" id="writing" aria-labelledby="writing-title">
     <div class="wrap">
-      <h2 id="writing-title">Writing</h2>
+      <h2 id="writing-title">Featured Works</h2>
       <ul class="cards">
         <li>
           <a class="card" href="projects/Crate01203.html">
@@ -429,6 +485,48 @@
     </div>
   </section>
 
+    <!-- ========== MY WRITING ========== -->
+<section id="my-writing">
+  <h2>My Writing</h2>
+  <div class="writing-groups">
+
+    <details class="w-group">
+      <summary>Fiction</summary>
+      <ul class="w-list">
+        <li><a class="w-row" href="projects/crate-01203.html"><span class="w-title">Crate #01203</span><span class="w-meta">Flash Fiction</span></a></li>
+        <li><a class="w-row" href="projects/the-gold-in-its-shell.html"><span class="w-title">The Gold in its Shell</span><span class="w-meta">Short Story</span></a></li>
+      </ul>
+    </details>
+
+    <details class="w-group">
+      <summary>Creative Nonfiction</summary>
+      <ul class="w-list">
+        <li class="w-empty">Coming soon</li> <!-- delete this line when you add a piece -->
+      </ul>
+    </details>
+
+    <details class="w-group">
+      <summary>Poetry</summary>
+      <ul class="w-list">
+        <li><a class="w-row" href="projects/night-between-him-and-the-bonfire.html"><span class="w-title">Night Between Him and the Bonfire</span><span class="w-meta">Poem · Caesura Literary Magazine, 2026</span></a></li>
+      </ul>
+    </details>
+
+    <details class="w-group">
+      <summary>Academic Works</summary>
+      <ul class="w-list">
+        <li class="w-empty">Coming soon</li> <!-- delete this line when you add a piece -->
+      </ul>
+    </details>
+
+  </div>
+</section>
+<!-- ========== END MY WRITING ========== -->
+
+<!-- TO ADD A PIECE: copy this one line into the right drop-down's <ul>
+<li><a class="w-row" href="projects/FILENAME.html"><span class="w-title">TITLE</span><span class="w-meta">TYPE / PUBLICATION</span></a></li>
+-->
+  
   <section id="experience" aria-labelledby="experience-title">
     <div class="wrap">
       <h2 id="experience-title">Experience</h2>
